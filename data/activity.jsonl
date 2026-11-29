@@ -171,12 +171,17 @@
 {"id":"7f6eba4f-852a-4229-8423-a0eb160475b7","date":"2026-11-28","tool":"xcodegen","kind":"check","outcome":"passed"}
 {"id":"097e0a3f-e021-46f6-8c83-52019a50290f","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
 {"id":"0b9f241f-b49c-489c-8957-7ad64af2df5b","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"failed"}
+{"id":"0c84770c-67a6-42ef-a4a7-d2c84eafca51","date":"2026-11-29","tool":"skills-cli","kind":"automation","outcome":"passed"}
 {"id":"19e27e1e-8279-436f-8ddb-1873f9dfdf51","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
 {"id":"1dc31500-82ea-4531-b4d2-f296e0f0560a","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"failed"}
 {"id":"24860171-774a-49ec-9b86-a1c1af697fac","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
 {"id":"38902a36-f19a-400d-a541-2dab14ce96bd","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
 {"id":"4d8c365b-81aa-497a-8314-d908ae53f004","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"failed"}
 {"id":"68b9c01e-8160-49ab-a96b-048f6651631e","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
+{"id":"8763c39d-26ef-44ce-bf58-f6888e05b8d6","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
+{"id":"a0898834-7d81-4124-9efc-a73290bea6b0","date":"2026-11-29","tool":"codex-cli","kind":"automation","outcome":"passed"}
+{"id":"a61c1901-08ad-4af0-9356-ced29ddf5947","date":"2026-11-29","tool":"skills-cli","kind":"automation","outcome":"passed"}
+{"id":"c8b93a5a-b839-4bcb-a12e-44a925412e6c","date":"2026-11-29","tool":"skills-cli","kind":"automation","outcome":"passed"}
 {"id":"cbb7929d-568b-4b7e-b565-e1709234dbf2","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
 {"id":"f66479c7-76be-48ac-a522-2ae7ba92c77d","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"failed"}
 {"id":"f78d74e2-4780-47a8-9291-1927dc102907","date":"2026-11-29","tool":"unity-codex-plugin","kind":"automation","outcome":"passed"}
