@@ -53,6 +53,8 @@ npm run dev
 
 Open `http://localhost:4173`. `npm run build` writes a portable static site to `dist/`. The site does not run tools, collect analytics or contact third-party services in the browser. Fonts are self-hosted.
 
+[Browser checks, SEO and design exploration tools](docs/WEB_DESIGN_TOOLS.md)
+
 ## Workflow guides
 
 [Open the public workflow guide](https://dot-agent-toolsuite.somamill.chatgpt.site/#workflows) · [Agent index (JSON)](https://dot-agent-toolsuite.somamill.chatgpt.site/workflows/index.json) · [Sitemap](https://dot-agent-toolsuite.somamill.chatgpt.site/sitemap.xml)

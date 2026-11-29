@@ -397,5 +397,49 @@
     "executables": [],
     "rating": "Optional",
     "short": "Repeatable local image-generation workflows."
+  },
+  {
+    "id": "agent-browser",
+    "name": "Agent Browser",
+    "category": "Web",
+    "status": "Verified",
+    "summary": "Run small browser checks in a named headless session with compact output.",
+    "evidence": "Opened the public workflow guide in a fresh Chromium session and read its expected main heading.",
+    "limit": "Keep project-owned Playwright suites for regression coverage and native tools for device testing.",
+    "url": "https://github.com/vercel-labs/agent-browser",
+    "command": "agent-browser doctor",
+    "executables": [
+      "agent-browser"
+    ],
+    "rating": "Specialist",
+    "short": "Scoped headless browser checks."
+  },
+  {
+    "id": "claude-seo",
+    "name": "Claude SEO",
+    "category": "Web",
+    "status": "Verified",
+    "summary": "Inspect public website metadata, sitemaps and discoverability using a scoped audit.",
+    "evidence": "The isolated runtime passed its doctor check and discovered the public toolsuite sitemap.",
+    "limit": "Use Google Search Console for actual Google indexing status. Third-party extensions require separate integrations.",
+    "url": "https://github.com/AgriciDaniel/claude-seo",
+    "command": "claude-seo doctor",
+    "executables": [
+      "claude-seo"
+    ],
+    "rating": "Specialist",
+    "short": "Public site SEO and AI discovery audits."
+  },
+  {
+    "id": "google-stitch",
+    "name": "Google Stitch skills",
+    "category": "Creative",
+    "status": "Installed",
+    "summary": "Explore design variants using approved references and draft reusable UI concepts.",
+    "evidence": "Installed Design, Build and Utilities marketplace plugins and registered the Stitch MCP endpoint in Codex.",
+    "limit": "Cloud operations require Google authorization. Review generated concepts against the product kit and native behavior.",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "rating": "Specialist",
+    "short": "Design concepts and variants with Google Stitch."
   }
 ]
