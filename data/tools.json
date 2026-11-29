@@ -441,5 +441,21 @@
     "url": "https://github.com/google-labs-code/stitch-skills",
     "rating": "Specialist",
     "short": "Design concepts and variants with Google Stitch."
+  },
+  {
+    "id": "app-store-compliance",
+    "name": "App Store Compliance",
+    "category": "Quality",
+    "status": "Verified",
+    "summary": "Scan iOS and Android release projects for potential store review issues.",
+    "evidence": "The upstream fixture checks passed for store metadata and Apple privacy manifests.",
+    "limit": "Coverage varies by project. Confirm applicable findings in current first-party rules, native tests and the store console.",
+    "url": "https://github.com/mjmirza/app-store-compliance",
+    "command": "app-store-compliance <project-directory>",
+    "executables": [
+      "app-store-compliance"
+    ],
+    "rating": "Specialist",
+    "short": "Local App Store and Google Play preflight."
   }
 ]

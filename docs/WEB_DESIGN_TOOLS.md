@@ -24,6 +24,16 @@
   repositories, launch job logs and chat. Start with the app's product design
   profile and use only approved content in external design tools.
 
+## Store submission preflight
+
+Install the two [App Store Compliance Codex skills](https://github.com/mjmirza/app-store-compliance#marketplace) from the upstream plugin. Run the guard on demand from a reviewed upstream checkout:
+
+\`\`\`sh
+bash /path/to/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh /path/to/app
+\`\`\`
+
+On the configured Mac, \`app-store-compliance /path/to/app\` runs the same scan. Point it at the directory with the Xcode or Android project. Check the reported platform coverage, then validate applicable findings against current first-party rules and the actual build. The Mac maintenance job checks the pinned upstream revision daily.
+
 ## Maintenance
 
 Use stable releases and keep the SEO skill and runtime revisions in step.
