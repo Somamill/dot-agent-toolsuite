@@ -33,4 +33,4 @@ Run one costly Unity import/build at a time on a 16 GB Mac. Reuse a checkout's U
 - [Unity CLI](https://docs.unity.com/en-us/unity-cli/use-unity-cli)
 - [Unity batch builds](https://docs.unity.com/en-us/engine/6000.3/manual/building-and-publishing/build-command-line)
 - [Unity iOS device and simulator builds](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/iphone/ios-building-and-delivering/build-process)
-- [POBUMO contributor setup](https://github.com/Somamill/POBUMO/blob/main/CONTRIBUTING.md)
+- [POBUMO project and setup](https://github.com/Somamill/POBUMO)
