@@ -132,3 +132,82 @@ details:not([open])>:not(summary){display:none}
 .learning-list summary{cursor:pointer;min-height:2.75rem;padding-block:.2rem;list-style-position:outside}
 .learning-list summary h3{display:inline}
 .learning-list li{min-height:7rem}
+
+.workflow-section {
+  padding-block: 4rem;
+}
+
+.workflow-filter {
+  max-width: 34rem;
+}
+
+.workflow-filter label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+
+.workflow-filter p, .workflow-source {
+  color: var(--color-muted);
+  margin-block: .6rem;
+}
+
+.workflow-list {
+  list-style: none;
+  margin-block: 1.6rem;
+  padding: 0;
+}
+
+.workflow-list li {
+  border-top: 1px solid var(--color-line);
+  padding-block: 1rem;
+}
+
+.workflow-list h3 a, .workflow-source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.workflow-list li p, .workflow-lead {
+  color: var(--color-muted);
+}
+
+.workflow-guide {
+  padding-block: 2.5rem 4rem;
+  line-height: 1.7;
+}
+
+.workflow-guide h1 {
+  font-size: clamp(2.3rem, 6vw, 4rem);
+}
+
+.workflow-guide h2 {
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  margin-block: 2rem .6rem;
+}
+
+.workflow-guide p, .workflow-guide li {
+  margin-block: .6rem;
+  max-width: 66ch;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.workflow-guide .workflow-lead {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+.workflow-guide ol, .workflow-guide ul {
+  padding-inline-start: 1.5rem;
+}
+
+.workflow-guide pre {
+  border: 1px solid var(--color-line);
+  border-radius: .65rem;
+  font-size: .9rem;
+  margin-block: 1.25rem;
+  overflow: auto;
+  padding: 1rem;
+}

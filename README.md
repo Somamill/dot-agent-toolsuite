@@ -53,6 +53,14 @@ npm run dev
 
 Open `http://localhost:4173`. `npm run build` writes a portable static site to `dist/`. The site does not run tools, collect analytics or contact third-party services in the browser. Fonts are self-hosted.
 
+## Workflow guides
+
+- [Test a web app with headless Playwright](docs/workflows/headless-web-testing.md)
+- [Test an iOS app in the background](docs/workflows/background-ios-testing.md)
+- [Verify a dot. policy update across repositories](docs/workflows/shared-policy-verification.md)
+
+Use each guide's prerequisites, commands, and pass condition as a unit. In the local site, **Guides** searches all three guides by task, tool, or term. The static build also generates `workflows/index.json` with relative links to each HTML page and its Markdown source. The HTML guides and their navigation work without JavaScript.
+
 ## Start with the work
 
 | Work | Start here |

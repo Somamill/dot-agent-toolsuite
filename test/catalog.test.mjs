@@ -39,3 +39,13 @@ test('concurrent receipt sets merge without duplication', () => {
   assert.equal(mergeReceipts([receipt], [receipt, another]).length, 2);
   assert.throws(() => mergeReceipts([receipt], [{ ...receipt, outcome:'failed' }]), /Conflicting/);
 });
+
+test('the published journal remains readable with historical tool IDs', async () => {
+  const journal = await readFile(new URL('../data/activity.jsonl', import.meta.url), 'utf8');
+  assert.ok(readReceipts(journal, tools).length > 0);
+
+  const historical = { ...receipt, tool: 'storybook' };
+  assert.deepEqual(readReceipts(JSON.stringify(historical), []), [historical]);
+  assert.throws(() => validateReceipt(historical, []), /rejected/);
+  assert.throws(() => readReceipts(JSON.stringify({ ...historical, output: 'private' }), []), /rejected/);
+});

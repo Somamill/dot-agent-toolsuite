@@ -10,6 +10,10 @@ After changing work skills, their catalog, or packaging code, run `npm run skill
 
 Keep employer data, internal guides, assets, credentials, and user-specific work outputs out of this public repository. Record researched source snapshots and adaptation limits in `docs/SKILL_SOURCES.md`. Update `docs/WORK_PC_SKILLS.md` when verified import paths change. Package checks establish file integrity, not successful tenant installation or real task behavior. GitHub is the source of truth; imported copies do not automatically update.
 
+## Workflow guides
+
+Use the relevant [workflow guide](README.md#workflow-guides) for headless web testing, iOS simulator testing, or Brand Kit adoption. Follow the consumer repository's instructions and pass conditions first. Maintain the searchable site and agent-readable output from the same source files in `docs/workflows/`.
+
 ## Record, learn, publish
 
 For a supported tool run, use `node /path/to/dot-agent-toolsuite/scripts/run-tool.mjs <tool-id> -- <command> [args...]`. It records an allowlisted receipt without recording the command arguments, output, working directory, project name or credentials. A passed receipt means the process exited successfully, not that every capability is verified.
