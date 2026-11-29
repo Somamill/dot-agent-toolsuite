@@ -1,8 +1,8 @@
 {
-  "revision": "5f933fbe4e6e8e6d8f0fce6ebfd51c1d2c1e60d4",
-  "policyVersion": 21,
+  "revision": "1ddd0b2e7877fab9683a99d7db2df912abf4ba2a",
+  "policyVersion": 22,
   "checkedOn": "2026-11-29",
-  "sourceUrl": "https://github.com/Somamill/dot-brand-kit/tree/5f933fbe4e6e8e6d8f0fce6ebfd51c1d2c1e60d4",
+  "sourceUrl": "https://github.com/Somamill/dot-brand-kit/tree/1ddd0b2e7877fab9683a99d7db2df912abf4ba2a",
   "files": [
     {
       "name": "AGENT_DEVELOPMENT.md",
@@ -10,7 +10,7 @@
     },
     {
       "name": "APP_STORE_PLAYBOOK.md",
-      "sha256": "53ce49d87953a1ccb897e052a05cab8a818529e9ad2c3da3a7b516e8de0e2690"
+      "sha256": "c4923074bd656c066a2364bb78022834893febc032256cc292adc9a33847cd8f"
     },
     {
       "name": "LANGUAGES.json",
