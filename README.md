@@ -12,6 +12,10 @@ We curate and rate tools from hands-on app-development experience, with a growin
 
 Ratings distinguish **Essential**, **Specialist** and **Optional** tools within their relevant workflows. They are editorial recommendations, not numerical benchmarks. Separately, the catalog distinguishes **Verified** (a specific operation passed), **Installed** (available, without a completed workflow claim) and **Evaluated** (researched, not installed/tested here). Open each tool's evidence and limits. Native platform tools are identified alongside the open-source tooling.
 
+## Mobile game development
+
+Use the [Unity mobile profile](docs/UNITY_MOBILE.md) to reproduce the Apple Silicon toolchain, run Unity in the background, and build against an existing iPhone simulator. The profile includes a Homebrew bundle for shared command-line tools.
+
 ## Finance skills
 
 The expanded [Finance skills library](https://github.com/Somamill/dot-agent-toolsuite/tree/finance-skills) provides **24 finance workflows** with separate Copilot and Gemini editions, 48 individual import packages, a dot-styled catalogue, and optional Windows/Python tools. It adds Power Query ETL, SharePoint evidence, account mapping, close controls, cash/working-capital analysis, scenario planning, document extraction and process diagrams.

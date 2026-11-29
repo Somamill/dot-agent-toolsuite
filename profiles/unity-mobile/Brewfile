@@ -1,0 +1,7 @@
+# Shared dependencies for the Unity Mobile profile.
+brew "git"
+brew "gh"
+brew "ripgrep"
+brew "jq"
+brew "shellcheck"
+cask "android-platform-tools"
