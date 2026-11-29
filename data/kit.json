@@ -1,8 +1,8 @@
 {
-  "revision": "1ddd0b2e7877fab9683a99d7db2df912abf4ba2a",
-  "policyVersion": 22,
+  "revision": "bb83687b03bcd0328f5a84c3e586e86e0bb61906",
+  "policyVersion": 23,
   "checkedOn": "2026-11-29",
-  "sourceUrl": "https://github.com/Somamill/dot-brand-kit/tree/1ddd0b2e7877fab9683a99d7db2df912abf4ba2a",
+  "sourceUrl": "https://github.com/Somamill/dot-brand-kit/tree/bb83687b03bcd0328f5a84c3e586e86e0bb61906",
   "files": [
     {
       "name": "AGENT_DEVELOPMENT.md",
@@ -22,7 +22,7 @@
     },
     {
       "name": "TOOL_CATALOG.md",
-      "sha256": "c419b9e792c78704efc0dcf832859a7e475ef8539ea0512f4f1096e0214bb6f0"
+      "sha256": "63e7a3f3102d3169a0cb85554ff210e7a996b3a3d65619ebc3c032122bac00e3"
     },
     {
       "name": "TREND_RESEARCH.md",
