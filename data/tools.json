@@ -65,6 +65,54 @@
     "short": "Editor capabilities for connected agents."
   },
   {
+    "id": "unity-hub",
+    "name": "Unity Hub",
+    "category": "Develop",
+    "status": "Verified",
+    "summary": "Install one project-pinned Unity Editor and its platform modules.",
+    "evidence": "Unity Hub 4.0.2 installed the Apple Silicon Unity 6.3 LTS editor with iOS and Android build support, including SDK, NDK, and OpenJDK.",
+    "limit": "Use the CLI first. Hub handles interactive sign-in, licensing, and installer prompts when required.",
+    "url": "https://docs.unity.com/en-us/hub",
+    "command": "unity editors --installed",
+    "executables": [
+      "unity"
+    ],
+    "rating": "Specialist",
+    "short": "Install Unity and mobile build modules."
+  },
+  {
+    "id": "unity-cli",
+    "name": "Unity CLI",
+    "category": "Develop",
+    "status": "Verified",
+    "summary": "Inspect installed editors and manage pinned Unity toolchains from the terminal.",
+    "evidence": "The bundled CLI reported its version and enumerated the pinned editor and installed mobile modules.",
+    "limit": "An editor inventory does not verify licensing, project compilation, or device builds. Installation and authentication depend on host permissions.",
+    "url": "https://docs.unity.com/en-us/unity-cli/use-unity-cli",
+    "command": "unity editors --installed",
+    "executables": [
+      "unity"
+    ],
+    "rating": "Essential",
+    "short": "Inspect and manage Unity from the terminal."
+  },
+  {
+    "id": "unity-editor",
+    "name": "Unity Editor and mobile build support",
+    "category": "Develop",
+    "status": "Installed",
+    "summary": "Develop and build Unity projects for iOS and Android using the project’s pinned editor and batch commands.",
+    "evidence": "The Apple Silicon Unity 6.3 LTS editor reports its pinned version and includes the iOS and Android modules. Unity’s bundled C# compiler passed 100 seeded board tests.",
+    "limit": "The C# rules test does not verify scene import, device builds, or simulator launch. Use Xcode and an existing simulator for iOS testing.",
+    "url": "https://docs.unity.com/en-us/engine/6000.3/manual/building-and-publishing/build-command-line",
+    "command": "scripts/unity doctor",
+    "executables": [
+      "Unity"
+    ],
+    "rating": "Specialist",
+    "short": "Build and test mobile Unity projects."
+  },
+  {
     "id": "swiftformat",
     "name": "SwiftFormat",
     "category": "Quality",
