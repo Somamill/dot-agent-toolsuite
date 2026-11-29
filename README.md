@@ -55,11 +55,15 @@ Open `http://localhost:4173`. `npm run build` writes a portable static site to `
 
 ## Workflow guides
 
+[Open the public workflow guide](https://dot-agent-toolsuite.somamill.chatgpt.site/#workflows) · [Agent index (JSON)](https://dot-agent-toolsuite.somamill.chatgpt.site/workflows/index.json) · [Sitemap](https://dot-agent-toolsuite.somamill.chatgpt.site/sitemap.xml)
+
 - [Test a web app with headless Playwright](docs/workflows/headless-web-testing.md)
 - [Test an iOS app in the background](docs/workflows/background-ios-testing.md)
 - [Verify a dot. policy update across repositories](docs/workflows/shared-policy-verification.md)
 
 Use each guide's prerequisites, commands, and pass condition as a unit. In the local site, **Guides** searches all three guides by task, tool, or term. The static build also generates `workflows/index.json` with relative links to each HTML page and its Markdown source. The HTML guides and their navigation work without JavaScript.
+
+The public site is deployed from the static `dist/` build through Sites. GitHub remains the source of truth. Changes on GitHub need a new Sites deployment to go live. The build generates `sitemap.xml`, `robots.txt`, and canonical URLs from `siteUrl` in `package.json`. GitHub Actions stay disabled.
 
 ## Start with the work
 
