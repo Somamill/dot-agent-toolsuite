@@ -181,6 +181,7 @@
 {"id":"66c122f0-3da6-4231-b794-d7455a0d97fa","date":"2026-11-29","tool":"playwright-cli","kind":"test","outcome":"passed"}
 {"id":"68b9c01e-8160-49ab-a96b-048f6651631e","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
 {"id":"8763c39d-26ef-44ce-bf58-f6888e05b8d6","date":"2026-11-29","tool":"unity-cli","kind":"automation","outcome":"passed"}
+{"id":"9c3099b7-8ed3-4491-b9e3-b591f38bc808","date":"2026-11-29","tool":"app-store-compliance","kind":"test","outcome":"passed"}
 {"id":"a0898834-7d81-4124-9efc-a73290bea6b0","date":"2026-11-29","tool":"codex-cli","kind":"automation","outcome":"passed"}
 {"id":"a61c1901-08ad-4af0-9356-ced29ddf5947","date":"2026-11-29","tool":"skills-cli","kind":"automation","outcome":"passed"}
 {"id":"bcee4ba4-bd1e-4262-9565-c2acc2a70fd2","date":"2026-11-29","tool":"inkscape","kind":"automation","outcome":"passed"}
