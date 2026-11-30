@@ -1,5 +1,11 @@
 # dot. agent toolsuite
 
+Practical workflows for coding agents: native iOS builds, Playwright browser testing and shared multi-repository policies.
+
+[Workflow guides](https://dot-agent-toolsuite.somamill.chatgpt.site/#workflows) · [Local documentation](docs/LEARNING.md)
+
+**Documentation:** English · [日本語](OVERVIEW.ja.md) · [Deutsch](OVERVIEW.de.md)
+
 [![Tool guide: Open](https://img.shields.io/badge/Tool%20guide-Open-26374D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Somamill/dot-agent-toolsuite/blob/main/docs/LEARNING.md) [![Reddit: dot. apps](https://img.shields.io/badge/Reddit-dot.%20apps-AD3000?style=for-the-badge&logo=reddit&logoColor=white)](https://www.reddit.com/user/dot-app/)
 
 [Tool guide](https://github.com/Somamill/dot-agent-toolsuite/blob/main/docs/LEARNING.md) | [Reddit](https://www.reddit.com/user/dot-app/) | [Contact](#contact)
