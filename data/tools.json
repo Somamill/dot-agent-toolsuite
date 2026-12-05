@@ -83,18 +83,18 @@
   {
     "id": "unity-cli",
     "name": "Unity CLI",
-    "category": "Develop",
+    "category": "Native",
     "status": "Verified",
-    "summary": "Inspect installed editors and manage pinned Unity toolchains from the terminal.",
-    "evidence": "The bundled CLI reported its version and enumerated the pinned editor and installed mobile modules.",
-    "limit": "An editor inventory does not verify licensing, project compilation, or device builds. Installation and authentication depend on host permissions.",
-    "url": "https://docs.unity.com/en-us/unity-cli/use-unity-cli",
-    "command": "unity editors --installed",
+    "summary": "Manage pinned Unity editors, platform modules and agent setup.",
+    "evidence": "Unity CLI 1.0.1 verified Unity 6000.3.29f1 with AndroidPlayer and iOSSupport present; Android SDK, NDK and OpenJDK modules are installed.",
+    "limit": "Some project doctor scripts look only inside Unity.app/Contents even though Hub can install PlaybackEngines beside Unity.app. No phone build was run.",
+    "url": "https://docs.unity.com/en-us/unity-cli",
+    "command": "unity --version",
     "executables": [
       "unity"
     ],
     "rating": "Essential",
-    "short": "Inspect and manage Unity from the terminal."
+    "short": "Unity editor and platform setup."
   },
   {
     "id": "unity-editor",
@@ -183,7 +183,7 @@
     "category": "Web",
     "status": "Verified",
     "summary": "Check web flows in an isolated headless browser.",
-    "evidence": "A named session completed a DOM interaction and assertion, then closed.",
+    "evidence": "Playwright CLI 0.1.25 is installed; Chromium, Firefox and WebKit browser engines are installed globally.",
     "limit": "Web checks cannot validate SwiftUI or AppKit behavior.",
     "url": "https://github.com/microsoft/playwright-cli",
     "command": "playwright-cli --help",
@@ -229,8 +229,8 @@
     "category": "Native",
     "status": "Installed",
     "summary": "Reuse established signing, packaging and release lanes.",
-    "evidence": "Installation and version were checked; release lanes were not executed.",
-    "limit": "Preserve locked dependencies and existing publication authorization.",
+    "evidence": "fastlane 2.242.0 is installed. The `supply` action supports Google Play Developer API workflows; no Google Play credentials or account access are configured.",
+    "limit": "Service-account credentials and Play Console permissions are not configured. Keep keys outside repositories; publishing needs separate authorization.",
     "url": "https://github.com/fastlane/fastlane",
     "command": "fastlane --help",
     "executables": [
@@ -372,12 +372,12 @@
     "id": "krita",
     "name": "Krita",
     "category": "Creative",
-    "status": "Evaluated",
+    "status": "Installed",
     "summary": "Paint layered artwork and export images or animation sequences.",
-    "evidence": "Official command-line export documentation was reviewed; not installed in this study.",
+    "evidence": "Krita 5.3.5 is installed from the official Homebrew cask at /Applications/Krita.app; its app-bundled CLI reports version 5.3.5. Official CLI export-sequence documentation was checked.",
     "limit": "Useful for image editing; do not assume unattended authoring from export support alone.",
     "url": "https://krita.org/",
-    "command": null,
+    "command": "/Applications/Krita.app/Contents/MacOS/krita --version",
     "executables": [
       "krita"
     ],
@@ -400,35 +400,33 @@
   },
   {
     "id": "agent-browser",
-    "name": "Agent Browser",
+    "name": "agent-browser",
     "category": "Web",
     "status": "Verified",
-    "summary": "Run small browser checks in a named headless session with compact output.",
-    "evidence": "Opened the public workflow guide in a fresh Chromium session and read its expected main heading.",
-    "limit": "Keep project-owned Playwright suites for regression coverage and native tools for device testing.",
+    "summary": "Control browser flows from an agent-friendly command line.",
+    "evidence": "agent-browser 0.45.0 is installed; its version command was checked.",
+    "limit": "Use isolated sessions and avoid personal browser state for automated flows.",
     "url": "https://github.com/vercel-labs/agent-browser",
-    "command": "agent-browser doctor",
+    "command": "agent-browser --version",
     "executables": [
       "agent-browser"
     ],
     "rating": "Specialist",
-    "short": "Scoped headless browser checks."
+    "short": "Agent-oriented browser automation."
   },
   {
     "id": "claude-seo",
-    "name": "Claude SEO",
+    "name": "claude-seo",
     "category": "Web",
-    "status": "Verified",
-    "summary": "Inspect public website metadata, sitemaps and discoverability using a scoped audit.",
-    "evidence": "The isolated runtime passed its doctor check and discovered the public toolsuite sitemap.",
-    "limit": "Use Google Search Console for actual Google indexing status. Third-party extensions require separate integrations.",
+    "status": "Evaluated",
+    "summary": "CLI referenced by installed SEO agent skills.",
+    "evidence": "A historical safe activity receipt references this tool. No standalone executable is present in the current PATH or plugin skill cache.",
+    "limit": "Historical catalog entry retained for receipt validation; do not use until its supported installation route is verified.",
     "url": "https://github.com/AgriciDaniel/claude-seo",
-    "command": "claude-seo doctor",
-    "executables": [
-      "claude-seo"
-    ],
-    "rating": "Specialist",
-    "short": "Public site SEO and AI discovery audits."
+    "command": null,
+    "executables": [],
+    "rating": "Optional",
+    "short": "SEO CLI referenced by agent skills."
   },
   {
     "id": "google-stitch",
@@ -444,18 +442,361 @@
   },
   {
     "id": "app-store-compliance",
-    "name": "App Store Compliance",
+    "name": "App Store Compliance Playbook",
     "category": "Quality",
-    "status": "Verified",
-    "summary": "Scan iOS and Android release projects for potential store review issues.",
-    "evidence": "The upstream fixture checks passed for store metadata and Apple privacy manifests.",
-    "limit": "Coverage varies by project. Confirm applicable findings in current first-party rules, native tests and the store console.",
+    "status": "Installed",
+    "summary": "Review Apple App Store and Google Play rejection risks using the installed compliance skills.",
+    "evidence": "App Store Compliance 2.5.4 is installed with its audit and compliance skills from the upstream repository.",
+    "limit": "Guidance supports reviews but does not replace current platform policy checks or app-specific evidence.",
     "url": "https://github.com/mjmirza/app-store-compliance",
-    "command": "app-store-compliance <project-directory>",
+    "command": null,
+    "executables": [],
+    "rating": "Specialist",
+    "short": "Store policy review skills."
+  },
+  {
+    "id": "axe-cli",
+    "name": "axe-core CLI",
+    "category": "Web",
+    "status": "Installed",
+    "summary": "Run automated accessibility checks against web pages.",
+    "evidence": "Global axe CLI 4.14.1 is installed; no app-specific test suite is configured.",
+    "limit": "Finds only automatically detectable issues; manual accessibility review is still needed.",
+    "url": "https://github.com/dequelabs/axe-core",
+    "command": "axe --version",
     "executables": [
-      "app-store-compliance"
+      "axe"
     ],
     "rating": "Specialist",
-    "short": "Local App Store and Google Play preflight."
+    "short": "Automated accessibility scans."
+  },
+  {
+    "id": "storybook",
+    "name": "Storybook",
+    "category": "Web",
+    "status": "Installed",
+    "summary": "Develop and review UI components in isolation.",
+    "evidence": "Global Storybook CLI 10.6.9 is installed for supported web projects; no project is configured.",
+    "limit": "Requires project-specific stories and framework setup.",
+    "url": "https://storybook.js.org/",
+    "command": "storybook --version",
+    "executables": [
+      "storybook"
+    ],
+    "rating": "Specialist",
+    "short": "Isolated component development and review."
+  },
+  {
+    "id": "chromatic",
+    "name": "Chromatic CLI",
+    "category": "Web",
+    "status": "Installed",
+    "summary": "Capture and compare Storybook visual changes in Chromatic.",
+    "evidence": "Global Chromatic CLI 18.15.3 is installed; no project or account is connected.",
+    "limit": "Needs project-specific Storybook configuration and account authorization; story builds are sent to Chromatic cloud.",
+    "url": "https://www.chromatic.com/docs/cli/",
+    "command": "chromatic --version",
+    "executables": [
+      "chromatic"
+    ],
+    "rating": "Specialist",
+    "short": "Cloud visual regression for Storybook."
+  },
+  {
+    "id": "playwright-test",
+    "name": "Playwright Test",
+    "category": "Web",
+    "status": "Installed",
+    "summary": "Run browser tests across Chromium, Firefox and WebKit.",
+    "evidence": "Global @playwright/test 1.65.1 is installed with all three browser engines; no app-specific test suite is configured.",
+    "limit": "Tests and browser setup still need to be added to each web project.",
+    "url": "https://playwright.dev/",
+    "command": "playwright --version",
+    "executables": [
+      "playwright"
+    ],
+    "rating": "Essential",
+    "short": "Cross-browser web testing."
+  },
+  {
+    "id": "mole",
+    "name": "Mole",
+    "category": "Develop",
+    "status": "Installed",
+    "summary": "Inspect Mac storage and identify caches and generated development artifacts.",
+    "evidence": "Mole CLI 1.75.0 and its Codex skill are installed. A clean dry-run found 3.00 GB of broad cache candidates; no cleanup was applied.",
+    "limit": "Project-artifact scan was cancelled after sustained load and temporary disk pressure. Cleanup requires preview and approval of the exact candidate list.",
+    "url": "https://github.com/tw93/Mole",
+    "command": "mo --version",
+    "executables": [
+      "mo"
+    ],
+    "rating": "Specialist",
+    "short": "Review Mac caches and generated artifacts."
+  },
+  {
+    "id": "unity-codex-plugin",
+    "name": "Unity Codex Plugin",
+    "category": "Native",
+    "status": "Verified",
+    "summary": "Use Unity-maintained Codex plugin guidance and skills for Unity project work.",
+    "evidence": "Codex reports unity@unity-agent-plugin 0.1.10-beta installed and enabled; the Unity CLI reports the Codex skills are current.",
+    "limit": "Takes effect in the next Codex session; installation alone does not verify project builds or device behavior.",
+    "url": "https://github.com/Unity-Technologies/unity-agent-plugin",
+    "command": "codex plugin list --marketplace unity-agent-plugin --json",
+    "executables": [
+      "codex"
+    ],
+    "rating": "Essential",
+    "short": "Unity-specific Codex guidance and skills."
+  },
+  {
+    "id": "inkscape",
+    "name": "Inkscape",
+    "category": "Creative",
+    "status": "Installed",
+    "summary": "Create scalable game UI, icons and vector artwork.",
+    "evidence": "Inkscape 1.4.4 is installed from the official Homebrew cask. The direct CLI wrote a sample PNG but produced a macOS crash report during GTK/HIServices application registration.",
+    "limit": "Keep Inkscape for editable vector artwork; use resvg for unattended SVG-to-raster exports on this Mac until the startup crash is resolved.",
+    "url": "https://inkscape.org/release/",
+    "command": "inkscape --version",
+    "executables": [
+      "inkscape"
+    ],
+    "rating": "Specialist",
+    "short": "Vector UI and icons with CLI export."
+  },
+  {
+    "id": "material-maker",
+    "name": "Material Maker",
+    "category": "Creative",
+    "status": "Installed",
+    "summary": "Author reusable procedural materials for Unity locally.",
+    "evidence": "Material Maker 1.8 is installed from the official Homebrew cask at /Applications/Material Maker.app. Official documentation lists Unity-compatible PBR export.",
+    "limit": "Node-based visual authoring, not a Codex plugin or command-line UI workflow.",
+    "url": "https://materialmaker.org/",
+    "command": null,
+    "executables": [],
+    "rating": "Specialist",
+    "short": "Procedural Unity-ready materials."
+  },
+  {
+    "id": "skills-cli",
+    "name": "Agent Skills CLI",
+    "category": "Develop",
+    "status": "Installed",
+    "summary": "Check and update source-managed agent skills.",
+    "evidence": "Skills CLI 1.9.1 is pinned in the shared setup manifest; global check now reports all global skills up to date. Figma remains excluded per owner preference.",
+    "limit": "Only source-tracked skills are checked; plugin-bundled skills use their vendor update route.",
+    "url": "https://github.com/vercel-labs/skills",
+    "command": "skills check --global --json",
+    "executables": [
+      "skills"
+    ],
+    "rating": "Essential",
+    "short": "Check global skill updates safely."
+  },
+  {
+    "id": "codex-cli",
+    "name": "Codex CLI",
+    "category": "Develop",
+    "status": "Installed",
+    "summary": "Manage Codex skills and refresh configured plugin marketplaces.",
+    "evidence": "Codex CLI is installed; marketplace refresh is part of the weekly skills and project freshness routine.",
+    "limit": "Marketplace refresh updates catalog snapshots; it does not automatically upgrade or validate each installed plugin.",
+    "url": "https://github.com/openai/codex",
+    "command": "codex plugin marketplace upgrade",
+    "executables": [
+      "codex"
+    ],
+    "rating": "Essential",
+    "short": "Refresh Codex plugin sources."
+  },
+  {
+    "id": "android-studio",
+    "name": "Android Studio",
+    "category": "Native",
+    "status": "Installed",
+    "summary": "Official Android IDE for builds, emulator management, debugging and profiling.",
+    "evidence": "Android Studio 2026.2.2.11 (Rabbit 2 Patch 3) is installed from the official Homebrew cask.",
+    "limit": "Gemini/Agent features require Google sign-in and their own service/quota choices.",
+    "url": "https://developer.android.com/studio/install",
+    "command": null,
+    "executables": [],
+    "rating": "Essential",
+    "short": "Android IDE and device tools."
+  },
+  {
+    "id": "android-cli",
+    "name": "Android CLI",
+    "category": "Native",
+    "status": "Verified",
+    "summary": "Official agent-oriented CLI for Android builds, SDKs, devices, UI inspection, previews and Android skills.",
+    "evidence": "Android CLI 1.1.16919734 is installed and current; the official `android-cli`, `testing-setup`, `android-permissions-security` and `android-intent-security` Codex skills are installed globally. Commands use `--no-metrics`.",
+    "limit": "Project-specific builds still use pinned Gradle wrappers and must follow each repository's instructions.",
+    "url": "https://developer.android.com/tools/agents/android-cli",
+    "command": "android --no-metrics info",
+    "executables": [
+      "android"
+    ],
+    "rating": "Essential",
+    "short": "Agent-ready Android development CLI."
+  },
+  {
+    "id": "android-sdk-cli",
+    "name": "Android SDK command-line tools",
+    "category": "Native",
+    "status": "Verified",
+    "summary": "Install and inspect Android platforms, build tools, emulators and system images.",
+    "evidence": "Android CLI 1.1.16919734 manages the shared SDK through its `android sdk` commands. The SDK has platforms 35–37, Build Tools 35–37, NDK 27.1 and an API 36 Play Store ARM64 image; required licenses are accepted.",
+    "limit": "Do not accept newly introduced license terms without owner approval. The legacy `sdkmanager` entry point is deprecated; use Android CLI. Keep Unity's editor-pinned SDK separate.",
+    "url": "https://developer.android.com/tools/sdkmanager",
+    "command": "android --no-metrics sdk list",
+    "executables": [
+      "android",
+      "sdkmanager",
+      "avdmanager",
+      "apkanalyzer"
+    ],
+    "rating": "Essential",
+    "short": "Manage Android SDK packages from CLI."
+  },
+  {
+    "id": "android-adb",
+    "name": "Android Debug Bridge",
+    "category": "Native",
+    "status": "Verified",
+    "summary": "Install, inspect and debug Android apps on devices and emulators.",
+    "evidence": "ADB 37.0.1 is available; a pre-existing Android 36 emulator is connected. The emulator was left running.",
+    "limit": "Preserve data on user-owned devices and never stop or replace an existing emulator during routine checks.",
+    "url": "https://developer.android.com/tools/adb",
+    "command": "adb devices -l",
+    "executables": [
+      "adb"
+    ],
+    "rating": "Essential",
+    "short": "Connect to Android devices and emulators."
+  },
+  {
+    "id": "bundletool",
+    "name": "bundletool",
+    "category": "Native",
+    "status": "Installed",
+    "summary": "Inspect and locally test Android App Bundles and generated APK sets.",
+    "evidence": "Google bundletool 1.18.3 is installed.",
+    "limit": "Does not sign or publish an app; use the project's pinned release process.",
+    "url": "https://github.com/google/bundletool",
+    "command": "bundletool version",
+    "executables": [
+      "bundletool"
+    ],
+    "rating": "Specialist",
+    "short": "Inspect and test AAB files."
+  },
+  {
+    "id": "maestro",
+    "name": "Maestro",
+    "category": "Quality",
+    "status": "Installed",
+    "summary": "Write readable Android UI automation flows for emulator and device checks.",
+    "evidence": "Maestro CLI 2.13.0 is installed.",
+    "limit": "A project still needs focused, deterministic flows and an explicitly selected test device.",
+    "url": "https://maestro.mobile.dev/",
+    "command": "maestro --version",
+    "executables": [
+      "maestro"
+    ],
+    "rating": "Specialist",
+    "short": "Repeatable Android UI checks."
+  },
+  {
+    "id": "google-play-developer-api",
+    "name": "Google Play Developer API",
+    "category": "Native",
+    "status": "Evaluated",
+    "summary": "Connect a Play Console account to approved release tooling such as fastlane supply.",
+    "evidence": "Official API and Fastlane setup guidance reviewed; no Google account, service account, key or Play Console permission was configured.",
+    "limit": "Requires a Cloud project, API enablement and least-privilege Play Console access. Store uploads require separate owner authorization.",
+    "url": "https://developers.google.com/android-publisher/getting_started",
+    "command": "fastlane supply --help",
+    "executables": [
+      "fastlane"
+    ],
+    "rating": "Specialist",
+    "short": "Prepare a secure Play Console connection."
+  },
+  {
+    "id": "google-cloud-cli",
+    "name": "Google Cloud CLI",
+    "category": "Cloud",
+    "status": "Installed",
+    "summary": "Manage Cloud projects and APIs for Android and Google Play setup.",
+    "evidence": "Google Cloud CLI 594.0.1 is installed through Homebrew as `gcloud`.",
+    "limit": "Cloud login and API access are not configured. Authentication does not grant Play Console permissions; keep service-account credentials outside the repository.",
+    "url": "https://cloud.google.com/cli/docs/install",
+    "command": "gcloud version",
+    "executables": [
+      "gcloud"
+    ],
+    "rating": "Specialist",
+    "short": "Manage Google Cloud setup for Play API."
+  },
+  {
+    "id": "mattpocock-skills",
+    "name": "Matt Pocock Skills for Codex",
+    "category": "Develop",
+    "status": "Installed",
+    "summary": "Engineering workflows for TDD, code review, debugging, architecture and specifications.",
+    "evidence": "Codex plugin mattpocock-skills 1.3.2 is installed from the upstream marketplace.",
+    "limit": "Guidance is loaded when relevant; plugin install does not validate app behavior by itself.",
+    "url": "https://github.com/mattpocock/skills",
+    "command": null,
+    "executables": [],
+    "rating": "Essential",
+    "short": "On-demand engineering skills for Codex."
+  },
+  {
+    "id": "playwright-mcp-extension",
+    "name": "Playwright MCP Browser Extension",
+    "category": "Web",
+    "status": "Installed",
+    "summary": "Connect Codex to the Playwright browser extension in background mode.",
+    "evidence": "MCP server @playwright/mcp 0.0.86 is registered in Codex with the extension token stored in owner-only Codex configuration; its CLI help completed successfully.",
+    "limit": "Live extension handshake will begin when Codex reloads MCP servers. Background extension mode needs a running compatible Chrome and does not automatically expose all open tabs.",
+    "url": "https://playwright.dev/mcp/configuration/browser-extension",
+    "command": "npx --yes @playwright/mcp@0.0.86 --help",
+    "executables": [
+      "npx"
+    ],
+    "rating": "Specialist",
+    "short": "Background browser access for Codex."
+  },
+  {
+    "id": "openui-codex-skill",
+    "name": "OpenUI Lang Codex skill",
+    "category": "Develop",
+    "status": "Installed",
+    "summary": "Route OpenUI Lang integration to the app's framework and package set.",
+    "evidence": "A local Codex skill was added with framework package selection and links to OpenUI's official documentation.",
+    "limit": "OpenUI runtime packages are installed per project; no app integration or API key is configured globally.",
+    "url": "https://github.com/thesysdev/openui",
+    "command": null,
+    "executables": [],
+    "rating": "Specialist",
+    "short": "OpenUI implementation guidance for Codex."
+  },
+  {
+    "id": "tradingagents-skills",
+    "name": "TradingAgents Research Skills",
+    "category": "Develop",
+    "status": "Installed",
+    "summary": "Sixteen focused stock, market, valuation, portfolio and risk research workflows.",
+    "evidence": "Sixteen official SKILL.md guides are installed globally from TauricResearch/TradingAgents.",
+    "limit": "Research skills do not connect to a broker or place orders. The separate hosted CLI requires user-managed API credentials.",
+    "url": "https://github.com/TauricResearch/TradingAgents",
+    "command": null,
+    "executables": [],
+    "rating": "Specialist",
+    "short": "Finance research skills for Codex."
   }
 ]

@@ -78,6 +78,13 @@ The public site is deployed from the static `dist/` build through Sites. GitHub 
 | Work | Start here |
 | --- | --- |
 | Native Apple app | MobileBuildMCP/native CLI for builds; Xcode MCP for relevant editor capabilities |
+| Android app | Android Studio, Android CLI and its Codex skill, SDK/ADB, bundletool, Maestro and Fastlane Supply ([requirements](docs/ANDROID_AGENT_REQUIREMENTS.md)) |
+| Unity game | Unity CLI and the scoped Unity Codex skills; use the project's pinned editor and check/build scripts ([agent requirements](docs/UNITY_AGENT_REQUIREMENTS.md)) |
+| Web generative UI | OpenUI Lang skill, then framework-specific packages in the app ([Codex skillset](docs/AGENT_SKILLSET.md)) |
+| Engineering with Codex | Matt Pocock engineering skills plugin and on-demand TDD/review workflows ([Codex skillset](docs/AGENT_SKILLSET.md)) |
+| Financial research | TradingAgents research skills ([Codex skillset](docs/AGENT_SKILLSET.md)); market data/API access is configured per approved account |
+| Game artwork | Blender for local 3D, Krita for painted textures and frame animation, Inkscape for vector UI, resvg for reliable batch raster exports, and Material Maker for procedural Unity materials |
+| Tool and project freshness | Source-aware skill updates, exact CLI pins, and checked dependency updates on clean projects ([requirements](docs/FRESHNESS.md)) |
 | Web interface | Isolated headless Playwright; Chrome DevTools for console/network/performance |
 | Source safety | Gitleaks with fully redacted logs; targeted Ruff checks on changed Python |
 | Creative asset | Blender for scripted 3D, HyperFrames for motion graphics, FFmpeg/ImageMagick/resvg for exports |
