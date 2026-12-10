@@ -251,3 +251,4 @@
 {"id":"f62fe0a3-fe4b-4f51-a0f2-1949c19cbd98","date":"2026-12-06","tool":"xcodegen","kind":"build","outcome":"passed"}
 {"id":"fd6bda00-c52d-4ea0-849e-19ff87f6a280","date":"2026-12-06","tool":"gitleaks","kind":"check","outcome":"passed"}
 {"id":"7a5a34c0-a15a-475f-a623-79b94bf6aa4f","date":"2026-12-10","tool":"asc","kind":"automation","outcome":"passed"}
+{"id":"a17a189b-2c41-4ece-b50c-c00dde8c1cb5","date":"2026-12-10","tool":"mobilebuildmcp","kind":"automation","outcome":"passed"}
