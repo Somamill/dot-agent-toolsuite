@@ -57,7 +57,7 @@ npm test
 npm run dev
 ```
 
-Open `http://localhost:4173`. `npm run build` writes a portable static site to `dist/`. The site does not run tools, collect analytics or contact third-party services in the browser. Fonts are self-hosted. Search uses the catalog already rendered on the page, including the short descriptions and expanded evidence. It works without a second catalog download.
+Open `http://localhost:4173`. `npm run build` writes a portable static site to `dist/`. The site does not run tools, collect analytics or contact third-party services in the browser. Fonts are self-hosted. Search uses the catalog already rendered on the page, including the short descriptions and expanded evidence. It works without a second catalog download. Each example workflow tab has a shareable link and supports browser history, arrow keys, Home, and End.
 
 [Browser checks, SEO and design exploration tools](docs/WEB_DESIGN_TOOLS.md)
 

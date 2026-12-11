@@ -61,15 +61,29 @@ function activate(tab, focus = false) {
 }
 tabs.forEach((tab, index) => {
   tab.setAttribute('role', 'tab'); tab.id = `tab-${tab.dataset.workflow}`; tab.setAttribute('aria-controls', `flow-${tab.dataset.workflow}`);
-  tab.addEventListener('click', event => { event.preventDefault(); activate(tab); });
+  tab.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    activate(tab);
+    if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+  });
   tab.addEventListener('keydown', event => {
     let next;
     if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
     if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
     if (event.key === 'Home') next = 0;
     if (event.key === 'End') next = tabs.length - 1;
-    if (next !== undefined) { event.preventDefault(); activate(tabs[next], true); }
+    if (next !== undefined) {
+      event.preventDefault();
+      const target = tabs[next];
+      activate(target, true);
+      if (location.hash !== target.hash) history.replaceState(null, '', target.hash);
+    }
   });
 });
 panels.forEach(panel => { panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', `tab-${panel.dataset.panel}`); });
-activate(tabs[0]);
+function restoreWorkflow() {
+  activate(tabs.find(tab => tab.hash === location.hash) || tabs[0]);
+}
+window.addEventListener('hashchange', restoreWorkflow);
+restoreWorkflow();
