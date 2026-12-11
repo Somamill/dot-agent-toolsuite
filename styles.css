@@ -84,7 +84,8 @@ select{appearance:none;padding-right:2.2rem;background-image:url('./assets/chevr
 .copy-command{font:inherit;border:0;background:var(--color-clear);color:var(--color-muted);cursor:pointer;padding:.65rem 0;text-decoration:underline;text-underline-offset:.22em}
 .copy-command:hover{color:var(--color-accent)}
 .tool-command{display:block;margin-top:.75rem;font-family:var(--font-code);font-size:.82rem;overflow-wrap:anywhere;padding:.8rem;background:var(--color-soft);border-radius:.45rem}
-.empty-state{text-align:center;padding:4rem 1rem}
+.empty-state{text-align:center;padding:3rem 1rem;background:var(--color-soft);border-radius:1rem}
+.empty-state .button{margin-top:1.25rem}
 .empty-state h3{font-size:1.5rem}
 .empty-state p{margin-top:.8rem;color:var(--color-muted)}
 .copy-status{min-height:1.5rem;font-size:.9rem;color:var(--color-muted);margin-top:.8rem}

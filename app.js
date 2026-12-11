@@ -1,27 +1,37 @@
-import { filterTools } from './lib/catalog.mjs';
+import { toolMatcher } from './lib/catalog.mjs';
 
 const form = document.querySelector('#tool-filters');
-try {
-  const response = await fetch(new URL('./data/tools.json', import.meta.url));
-  if (!response.ok) throw new Error('Catalog request failed');
-  const tools = await response.json();
-  const entries = [...document.querySelectorAll('[data-tool-id]')];
-  const search = document.querySelector('#tool-search');
-  const category = document.querySelector('#tool-category');
-  function update() {
-    const matches = new Set(filterTools(tools, { query: search.value, category: category.value }).map(tool => tool.id));
-    entries.forEach(entry => { entry.hidden = !matches.has(entry.dataset.toolId); });
-    document.querySelector('#tool-count').textContent = `Showing ${matches.size} of ${tools.length} tools`;
-    document.querySelector('#empty-state').hidden = matches.size !== 0;
+const search = document.querySelector('#tool-search');
+const category = document.querySelector('#tool-category');
+const count = document.querySelector('#tool-count');
+const empty = document.querySelector('#empty-state');
+const entries = [...document.querySelectorAll('[data-tool-id]')].map(element => {
+  const fields = element.querySelectorAll('h3, .status, .tool-rating, .tool-summary, details p');
+  const text = [element.dataset.category, ...Array.from(fields, field => field.textContent)];
+  return { element, category: element.dataset.category, searchText: text.join(' ').toLocaleLowerCase() };
+});
+
+function update() {
+  const matches = toolMatcher({ query: search.value, category: category.value });
+  let visible = 0;
+  for (const entry of entries) {
+    const match = matches(entry.category, entry.searchText);
+    entry.element.hidden = !match;
+    if (match) visible++;
   }
-  form.hidden = false;
-  form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('input', update);
-  form.addEventListener('change', update);
-  form.addEventListener('reset', () => setTimeout(update, 0));
-} catch {
-  document.querySelector('#tool-count').textContent += '. Search is unavailable; the full catalog is still readable below.';
+  count.textContent = `Showing ${visible} of ${entries.length} tools`;
+  empty.hidden = visible !== 0;
 }
+
+form.hidden = false;
+search.addEventListener('input', update);
+category.addEventListener('change', update);
+form.addEventListener('submit', event => event.preventDefault());
+form.addEventListener('reset', () => {
+  search.focus();
+  setTimeout(update, 0);
+});
+update();
 
 document.querySelectorAll('[data-copy]').forEach(button => {
   button.hidden = false;
