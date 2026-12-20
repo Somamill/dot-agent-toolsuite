@@ -798,5 +798,133 @@
     "executables": [],
     "rating": "Specialist",
     "short": "Finance research skills for Codex."
+  },
+  {
+    "id": "ast-grep",
+    "name": "ast-grep",
+    "category": "Develop",
+    "status": "Verified",
+    "summary": "Syntax-aware search for matching code constructs.",
+    "evidence": "Matched a JavaScript call by syntax in a local fixture.",
+    "limit": "Use text search for exact strings and unsupported languages.",
+    "url": "https://ast-grep.github.io/",
+    "command": "ast-grep run --help",
+    "executables": [
+      "ast-grep"
+    ],
+    "rating": "Specialist",
+    "short": "Use targeted structural code search."
+  },
+  {
+    "id": "difftastic",
+    "name": "Difftastic",
+    "category": "Develop",
+    "status": "Verified",
+    "summary": "Compare source changes with syntax-aware diffs.",
+    "evidence": "Displayed both sides of a JavaScript change in a local fixture.",
+    "limit": "Keep Git’s ordinary diff for patch and whitespace review.",
+    "url": "https://difftastic.wilfred.me.uk/",
+    "command": "difft --help",
+    "executables": [
+      "difft"
+    ],
+    "rating": "Specialist",
+    "short": "Review focused source changes."
+  },
+  {
+    "id": "hyperfine",
+    "name": "Hyperfine",
+    "category": "Quality",
+    "status": "Verified",
+    "summary": "Benchmark repeatable local commands.",
+    "evidence": "Completed a local three-run timing check.",
+    "limit": "Use comparable inputs and commands safe to repeat.",
+    "url": "https://github.com/sharkdp/hyperfine",
+    "command": "hyperfine --help",
+    "executables": [
+      "hyperfine"
+    ],
+    "rating": "Specialist",
+    "short": "Measure local command timings."
+  },
+  {
+    "id": "ccusage",
+    "name": "ccusage",
+    "category": "Develop",
+    "status": "Verified",
+    "summary": "Summarize recorded Codex usage locally.",
+    "evidence": "Offline Codex daily command produced valid JSON.",
+    "limit": "Usage reports may contain local session information. Keep them private. Installation alone does not reduce tokens.",
+    "url": "https://github.com/ryoppippi/ccusage",
+    "command": "ccusage codex daily --offline",
+    "executables": [
+      "ccusage"
+    ],
+    "rating": "Specialist",
+    "short": "Measure Codex token usage."
+  },
+  {
+    "id": "typos",
+    "name": "typos",
+    "category": "Quality",
+    "status": "Verified",
+    "summary": "Find spelling errors in prose and identifiers.",
+    "evidence": "Reported a known spelling mistake in a local fixture.",
+    "limit": "Use project dictionaries and review findings before correcting names.",
+    "url": "https://github.com/crate-ci/typos",
+    "command": "typos --help",
+    "executables": [
+      "typos"
+    ],
+    "rating": "Specialist",
+    "short": "Check wording and identifiers."
+  },
+  {
+    "id": "scc",
+    "name": "scc",
+    "category": "Develop",
+    "status": "Verified",
+    "summary": "Count source files and lines within a scoped path.",
+    "evidence": "Counted a shell fixture and returned valid JSON.",
+    "limit": "Use a targeted path and exclude generated files. Counts do not measure design quality.",
+    "url": "https://github.com/boyter/scc",
+    "command": "scc --help",
+    "executables": [
+      "scc"
+    ],
+    "rating": "Specialist",
+    "short": "Measure the scope of a repository area."
+  },
+  {
+    "id": "shfmt",
+    "name": "shfmt",
+    "category": "Quality",
+    "status": "Verified",
+    "summary": "Check shell formatting before editing scripts.",
+    "evidence": "Produced a formatting diff for a shell fixture.",
+    "limit": "Use repository formatting settings and ShellCheck for static analysis.",
+    "url": "https://github.com/mvdan/sh",
+    "command": "shfmt -d <script>",
+    "executables": [
+      "shfmt"
+    ],
+    "rating": "Specialist",
+    "short": "Review shell formatting changes."
+  },
+  {
+    "id": "watchexec",
+    "name": "Watchexec",
+    "category": "Develop",
+    "status": "Verified",
+    "summary": "Rerun an existing local check when selected files change.",
+    "evidence": "Reran a local check after a watched fixture changed.",
+    "limit": "Use a bounded session and avoid commands that publish or modify project state.",
+    "url": "https://github.com/watchexec/watchexec",
+    "command": "watchexec --help",
+    "executables": [
+      "watchexec"
+    ],
+    "rating": "Specialist",
+    "short": "Rerun checks during active editing."
   }
 ]

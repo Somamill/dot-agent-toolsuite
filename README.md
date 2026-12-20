@@ -86,6 +86,7 @@ The public site is deployed from the static `dist/` build through Sites. GitHub 
 | Game artwork | Blender for local 3D, Krita for painted textures and frame animation, Inkscape for vector UI, resvg for reliable batch raster exports, and Material Maker for procedural Unity materials |
 | Tool and project freshness | Source-aware skill updates, exact CLI pins, and checked dependency updates on clean projects ([requirements](docs/FRESHNESS.md)) |
 | Web interface | Isolated headless Playwright; Chrome DevTools for console/network/performance |
+| Code search, review, and usage | [Local coding workflow](docs/LOCAL_CODING_WORKFLOW.md) for focused checks and offline Codex usage measurement |
 | Source safety | Gitleaks with fully redacted logs; targeted Ruff checks on changed Python |
 | Creative asset | Blender for scripted 3D, HyperFrames for motion graphics, FFmpeg/ImageMagick/resvg for exports |
 | GitHub or Store work | Approved connectors or background credential wrappers; existing authorization still applies |
