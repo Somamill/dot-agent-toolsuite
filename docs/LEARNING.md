@@ -17,7 +17,7 @@ The local Mac validator can use this wrapper for its Gitleaks and Ruff subproces
 
 ## Public publication
 
-The publisher uses an existing authenticated GitHub CLI route. It merges remote and local receipt IDs, rejects conflicting events, preserves unrelated repository files, and uses a non-forced branch update. Concurrent branch changes are retried up to three times. Branch protections and authentication failures are reported; they are never bypassed. Local data is preserved on failure.
+The publisher uses an existing authenticated GitHub CLI route. It merges remote and local receipt IDs, rejects conflicting events, preserves unrelated repository files, and uses a non-forced branch update. Concurrent branch changes are retried up to three times. Branch protections and authentication failures are reported; they are never bypassed. Local data is preserved on failure. The publisher never replaces the local append-only journal with an earlier publication snapshot. Receipts recorded during a publication stay local and are included on the next run. The public journal merges remote and local receipts; the local checkout may not contain every remote receipt until it is reconciled through the normal reviewed Git workflow.
 
 Only data/activity.jsonl and data/kit.json can be sent by this command. Contributions to tool evidence, prose or code use the normal reviewed source workflow. The contents API is suitable for a small journal; shard/archive the activity log before its API size limit becomes a constraint. There is no new scheduler, external telemetry system or GitHub Actions workflow.
 

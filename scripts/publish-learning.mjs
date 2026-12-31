@@ -6,7 +6,6 @@ import { join } from 'node:path';
 import { root, tools } from './record.mjs';
 import { readReceipts, mergeReceipts } from '../lib/catalog.mjs';
 import { syncKit } from './sync-kit.mjs';
-import { atomicWrite } from '../lib/storage.mjs';
 
 let local = {};
 try { local = JSON.parse(await readFile(new URL('.toolsuite-local.json', root), 'utf8')); }
@@ -58,7 +57,9 @@ try {
     const next = api('git/commits', 'POST', { message:'Update safe tool receipts and verified kit provenance', tree:tree.sha, parents:[head] });
     try { api('git/refs/heads/main', 'PATCH', { sha:next.sha, force:false }); }
     catch (error) { if (attempt === 2) throw error; continue; }
-    await atomicWrite(new URL('data/activity.jsonl', root), activity);
+    // The local journal is append-only: a tool may have recorded a receipt
+    // since we read ours. Replacing it with this snapshot would lose that
+    // receipt. The next publication merges fresh local and remote IDs again.
     console.log(`Published safe learning data: ${next.sha.slice(0, 12)}. No raw logs or working-tree files were uploaded.`);
     published = true;
   }
