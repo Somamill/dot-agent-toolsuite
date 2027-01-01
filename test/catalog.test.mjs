@@ -49,3 +49,18 @@ test('the published journal remains readable with historical tool IDs', async ()
   assert.throws(() => validateReceipt(historical, []), /rejected/);
   assert.throws(() => readReceipts(JSON.stringify({ ...historical, output: 'private' }), []), /rejected/);
 });
+
+test('receipt ID and date must be scalar canonical strings, not coerced JSON values', () => {
+  for (const malformed of [
+    { id: [receipt.id] }, { date: [receipt.date] },
+    { id: receipt.id + '\n' }, { date: receipt.date + '\n' },
+    { date: '2026-02-29' }, { date: '2026-04-31' },
+    { date: '2026-13-01' }, { date: '2026-01-00' }
+  ]) {
+    const line = JSON.stringify({ ...receipt, ...malformed });
+    assert.throws(() => readReceipts(line, tools), /Receipt rejected/, line);
+    assert.throws(() => validateReceipt(JSON.parse(line), tools), /Receipt rejected/, line);
+  }
+  const leapDay = { ...receipt, date: '2024-02-29' };
+  assert.deepEqual(readReceipts(JSON.stringify(leapDay), tools), [leapDay]);
+});
