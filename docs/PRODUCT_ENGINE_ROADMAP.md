@@ -21,3 +21,35 @@ Planning snapshot: 2027-01-02. This public, static field guide supports agents a
 - Design/media: use kit-approved tools when installed and verify actual render; respect licences, original assets and music rights. No fake quality gates.
 
 Pending proposals must be reconciled with main before implementation; do not modify unrelated public content. Review current upstream docs for real tool support, versions and licenses.
+
+## Agent-executable task queue
+
+All items are proposals/existing draft candidates; this pass inspected sources, not build or runtime results. Recheck current main and open PRs before selecting one; keep public logs restricted to the documented five fields.
+
+### TS-01 — P0 | Canonical receipts (candidates #3, #7)
+- Source: `lib/catalog.mjs` validates five fields, regex UUID/date, tool/kind/outcome and preserves historical tooling IDs during reads; `test/catalog.test.mjs`. #3 addresses older receipts, #7 malformed ID/calendar date.
+- Work: reconcile drafts, then add missing negative cases for impossible date, uppercase/invalid ID, unknown new tool, extra field, duplicate ID conflict and legacy-only reading. Ensure an actual historical entry stays readable but cannot authorize insertion of unallowlisted receipts.
+- Checks: `node --test test/catalog.test.mjs`; `npm test`; `npm run build`. Acceptance: input rejection is deterministic, valid published activity still reads/merges, output strictly five fields, no tool argument/output retained. No fake journal entries.
+
+### TS-02 — P0 | Concurrent publication safety (candidate #5)
+- Source: `scripts/record.mjs`, `scripts/run-tool.mjs`, `scripts/publish-learning.mjs`, `lib/storage.mjs`, `test/storage.test.mjs`; #5 adds `test/publish-learning.test.mjs`. Current atomic write renames temp file, mode 0600; preservation of concurrently added entries is separate from a successful write.
+- Work: reconcile #5 and use synthetic temp dirs/fake publisher only; test a receipt added between read/push/final replace, duplicate retry, network failure, interrupted write and cleanup. Validate arbitrary paths/logs cannot become publish targets. Test canonical validator after TS-01.
+- Checks: `node --test test/storage.test.mjs`; on adopted candidate `node --test test/publish-learning.test.mjs`; `npm test`; `npm run build`. Acceptance: both legitimate receipts preserved exactly once, original safe file survives failure, only allowlisted publish data touched. Do not invoke real publication while testing.
+
+### TS-03 — P0 | Native task workflow and evidence routing (gap)
+- Source: `docs/workflows/background-ios-testing.md` already recommends one simulator by UDID/serial XCTest and xcresult; `docs/ANDROID_AGENT_REQUIREMENTS.md` records historical tool availability, not a current device guarantee; `lib/workflows.mjs` explicitly lists three slugs, `scripts/build.mjs` generates guide output.
+- Work: add one canonical Android emulator/device or desktop native workflow guide and register supported slug. Route host checks before native runtime (Xcode `xcodebuild -list`, `xcrun simctl list devices available`; Android `adb devices`, `./gradlew tasks`, project-provided test/lint). Use documented project target and exact commit; no generic installation/SDK reset. Document cancellation, lack of device/SDK, signed/upload status vs build. Check free workspace capacity; existing approved serial Mac lane only.
+- Checks: `npm test`; `npm run build`; inspect actual generated guide/command escaping and verify desktop/mobile route and keyboard navigation; local real target example when authorized records sanitized receipt only. Accept a native execution claim only with test result/device evidence; unsupported host must show blocked. Dependencies: TS-01 and TS-02 when recording.
+
+### TS-04 — P1 | Reproducible cross-platform evidence gate (candidate #6)
+- Source in #6 only: `docs/PARITY_CHECK.md`, `scripts/check-parity.mjs`, `test/parity.test.mjs`; checker accepts local contract + reports for exact kit/source revisions and hashed behavior/tokens.
+- Work: reconcile reviewed draft, then test mismatch, missing mandatory platform check, blocked runtime, stale SHA, fake/duplicate platform, missing evidence ID and malformed hashes. Keep actual artifacts in owner-controlled workspace; don't publish raw evidence IDs or private paths. Match normalized *semantic* tokens across platform source languages, not source byte identity.
+- Checks after adoption: `node --test test/parity.test.mjs`; `node scripts/check-parity.mjs contract.json reports.json` on synthetic fixtures; `npm test`; `npm run build`. Acceptance means checker returns 0 for complete matching declared fixture, 1 for blocked/mismatch, 2 for invalid data; actual consumer native results still required. Depends on TS-03 task routing.
+
+### TS-05 — P1 | Discoverable, accessible tools and reproducible command hints (candidate #4)
+- Source: `lib/catalog.mjs` filter, `app.js`, `index.html`, `styles.css`, `scripts/build.mjs`, `data/tools.json`. #4 changes navigation/filtering; `lib/workflows.mjs` renders escaped HTML and supported Markdown.
+- Work: reconcile #4 and test one scenario filtering by task + category + evidence status, no-results, clear and back navigation. Command hints state OS/prereq and no unsupported tool claims. Preserve keyboard focus, actual result count announcement, reduced motion and no-JS readability. No new runtime package.
+- Checks: `node --test test/catalog.test.mjs`; `npm test`; `npm run build`; `npm run dev` in task-owned local dev session, Playwright/real browser desktop/mobile keyboard/focus/no-JS and console inspection. Accept verified links, exact filter result, select/copy behavior and readable native guidance. Record missing browser check explicitly.
+
+### Execute exactly one item
+Read AGENTS + handoff, choose highest unblocked task ID, inspect current PR/head and reproduce the precise gap. Implement on task-owned branch, run tests, note actual host/commands/results and native evidence vs blocked, then update evidence in roadmap/PR. Push normal non-force branch and verify exact remote head. Observe tools through supported receipts only. No live publication, CI service, app release or account change from this queue.
