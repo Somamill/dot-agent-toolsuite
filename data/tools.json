@@ -926,5 +926,53 @@
     ],
     "rating": "Specialist",
     "short": "Rerun checks during active editing."
+  },
+  {
+    "id": "just",
+    "name": "Just",
+    "category": "Quality",
+    "status": "Installed",
+    "summary": "Run repeatable repository checks from a justfile.",
+    "evidence": "Local command availability confirmed.",
+    "limit": "Use project-specific checks. Local linting does not require GitHub Actions.",
+    "url": "https://github.com/casey/just",
+    "command": "just --list",
+    "executables": [
+      "just"
+    ],
+    "rating": "Specialist",
+    "short": "Run repeatable repository checks from a justfile."
+  },
+  {
+    "id": "yq",
+    "name": "yq",
+    "category": "Quality",
+    "status": "Installed",
+    "summary": "Read targeted fields from YAML without loading whole files.",
+    "evidence": "Local command availability confirmed.",
+    "limit": "Use project-specific checks. Local linting does not require GitHub Actions.",
+    "url": "https://github.com/mikefarah/yq",
+    "command": "yq --help",
+    "executables": [
+      "yq"
+    ],
+    "rating": "Specialist",
+    "short": "Read targeted fields from YAML without loading whole files."
+  },
+  {
+    "id": "actionlint",
+    "name": "actionlint",
+    "category": "Quality",
+    "status": "Installed",
+    "summary": "Lint GitHub Actions workflow files locally.",
+    "evidence": "Local command availability confirmed.",
+    "limit": "Use project-specific checks. Local linting does not require GitHub Actions.",
+    "url": "https://github.com/rhysd/actionlint",
+    "command": "actionlint -help",
+    "executables": [
+      "actionlint"
+    ],
+    "rating": "Specialist",
+    "short": "Lint GitHub Actions workflow files locally."
   }
 ]
