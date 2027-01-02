@@ -57,3 +57,9 @@ Read AGENTS + handoff, choose highest unblocked task ID, inspect current PR/head
 ## Android native product development and Play readiness
 
 Use [ANDROID_PRODUCT_ROADMAP.md](ANDROID_PRODUCT_ROADMAP.md) for the prioritized Android-native workflow, Material 3/adaptive/accessibility, actual runtime performance, current target API dates, signed bundle and Play checklist, user privacy/localization and test-only monetization. It supplements the existing task IDs without changing scope or release authority. Never claim Android parity from a host compile or an unsigned artifact.
+
+## Implementation evidence update — 2027-01-02 (TS-03 / AT-01)
+
+- **Source candidate, open draft:** [#9](https://github.com/Somamill/dot-agent-toolsuite/pull/9), exact candidate `d285dabb589b8c7c696d403b9aa992df2ace3687`, tested against main `2a6ff4cc508cd45ebd186e26a56519e81eccff54`. Existing Android reference docs were not included in the generated searchable guide catalog (three hard-coded slugs). Added the native Android testing guide, registered slug, README and AGENTS discovery, and executable regression. User-authorized disposable device only; host compilation distinct from native instrumentation with positive/expected test count and no failures.
+- **Observed test receipt:** cloud Linux Node 24.24; new test failed on original source (guide not registered), then `npm test` passed 15/15, `npm run build` passed. Generated HTML guide, source Markdown, workflow JSON (4 guides), sitemap, root link, escaping and diff checks verified. Actual Chromium executable unavailable; desktop/mobile interaction and native Android execution are not verified. No device install, signed build, upload, publication or receipt journal change.
+- **Next:** real browser legibility/navigation check, then route an app-specific existing instrumentation test on approved Android target; keep exact result private and publish only permitted observed safe receipt when authorized.
