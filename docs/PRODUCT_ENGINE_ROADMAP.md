@@ -53,3 +53,7 @@ All items are proposals/existing draft candidates; this pass inspected sources, 
 
 ### Execute exactly one item
 Read AGENTS + handoff, choose highest unblocked task ID, inspect current PR/head and reproduce the precise gap. Implement on task-owned branch, run tests, note actual host/commands/results and native evidence vs blocked, then update evidence in roadmap/PR. Push normal non-force branch and verify exact remote head. Observe tools through supported receipts only. No live publication, CI service, app release or account change from this queue.
+
+## Android native product development and Play readiness
+
+Use [ANDROID_PRODUCT_ROADMAP.md](ANDROID_PRODUCT_ROADMAP.md) for the prioritized Android-native workflow, Material 3/adaptive/accessibility, actual runtime performance, current target API dates, signed bundle and Play checklist, user privacy/localization and test-only monetization. It supplements the existing task IDs without changing scope or release authority. Never claim Android parity from a host compile or an unsigned artifact.
