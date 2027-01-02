@@ -12,7 +12,7 @@ Keep employer data, internal guides, assets, credentials, and user-specific work
 
 ## Workflow guides
 
-Use the relevant [workflow guide](README.md#workflow-guides) for headless web testing, iOS simulator testing, or Brand Kit adoption. Follow the consumer repository's instructions and pass conditions first. Maintain the searchable site and agent-readable output from the same source files in `docs/workflows/`.
+Use the relevant [workflow guide](README.md#workflow-guides) for headless web testing, iOS simulator testing, Android native testing, or Brand Kit adoption. Follow the consumer repository's instructions and pass conditions first. Maintain the searchable site and agent-readable output from the same source files in `docs/workflows/`.
 
 ## Record, learn, publish
 

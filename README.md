@@ -1,6 +1,6 @@
 # dot. agent toolsuite
 
-Practical workflows for coding agents: native iOS builds, Playwright browser testing and shared multi-repository policies.
+Practical workflows for coding agents: native iOS and Android builds, Playwright browser testing and shared multi-repository policies.
 
 [Workflow guides](https://dot-agent-toolsuite.somamill.chatgpt.site/#workflows) · [Local documentation](docs/LEARNING.md)
 
@@ -67,9 +67,10 @@ Open `http://localhost:4173`. `npm run build` writes a portable static site to `
 
 - [Test a web app with headless Playwright](docs/workflows/headless-web-testing.md)
 - [Test an iOS app in the background](docs/workflows/background-ios-testing.md)
+- [Test an Android app in the background](docs/workflows/background-android-testing.md)
 - [Verify a dot. policy update across repositories](docs/workflows/shared-policy-verification.md)
 
-Use each guide's prerequisites, commands, and pass condition as a unit. In the local site, **Guides** searches all three guides by task, tool, or term. The static build also generates `workflows/index.json` with relative links to each HTML page and its Markdown source. The HTML guides and their navigation work without JavaScript.
+Use each guide's prerequisites, commands, and pass condition as a unit. In the local site, **Guides** searches all published guides by task, tool, or term. The static build also generates `workflows/index.json` with relative links to each HTML page and its Markdown source. The HTML guides and their navigation work without JavaScript.
 
 The public site is deployed from the static `dist/` build through Sites. GitHub remains the source of truth. Changes on GitHub need a new Sites deployment to go live. The build generates `sitemap.xml`, `robots.txt`, and canonical URLs from `siteUrl` in `package.json`. GitHub Actions stay disabled.
 
