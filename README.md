@@ -73,6 +73,8 @@ Use each guide's prerequisites, commands, and pass condition as a unit. In the l
 
 The public site is deployed from the static `dist/` build through Sites. GitHub remains the source of truth. Changes on GitHub need a new Sites deployment to go live. The build generates `sitemap.xml`, `robots.txt`, and canonical URLs from `siteUrl` in `package.json`. GitHub Actions stay disabled.
 
+For a scoped cross-platform compatibility claim, use the optional [parity evidence gate](docs/PARITY_CHECK.md) after running the applicable consumer checks. Matching shared outputs and tokens do not replace platform-specific build or UI verification.
+
 ## Start with the work
 
 | Work | Start here |
