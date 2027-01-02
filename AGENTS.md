@@ -25,3 +25,7 @@ At task completion, run `npm run sync:kit`, tests/build, and `npm run publish:le
 For this Mac, use the existing approved non-graphical GitHub wrapper in the ignored .toolsuite-local.json. Never commit that local config, a token, private key, raw logs or personal paths. Do not enable GitHub Actions, add a poller, expand credentials, or restart a paused service.
 
 These instructions cover participating agents and the provided wrapper. There is no universal tool interception or instant cross-repository webhook. Source freshness updates at agent/task boundaries and explicit syncs; state that limitation honestly.
+
+## Product-engine backlog and agent handoff
+
+For planned improvements, read [the detailed engine roadmap](docs/PRODUCT_ENGINE_ROADMAP.md) and [LLM implementation handoff](docs/LLM_PRODUCT_HANDOFF.md). They supplement existing requirements; do not treat proposals as shipped behavior or release authorization.
