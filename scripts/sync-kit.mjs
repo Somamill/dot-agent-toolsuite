@@ -1,8 +1,13 @@
 import { atomicWrite } from '../lib/storage.mjs';
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 import { root } from './record.mjs';
 
+const runGit = promisify(execFile);
+const kitRepository = 'https://github.com/Somamill/dot-brand-kit';
+const kitBranch = 'refs/heads/main';
 const names = ['AGENT_DEVELOPMENT.md', 'TOOL_CATALOG.md', 'LOCALIZATION.md', 'APP_STORE_PLAYBOOK.md', 'TREND_RESEARCH.md', 'LANGUAGES.json'];
 async function get(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(25000) });
@@ -12,9 +17,12 @@ async function get(url) {
   return text;
 }
 export async function syncKit() {
-  const ref = JSON.parse(await get('https://api.github.com/repos/Somamill/dot-brand-kit/git/ref/heads/main'));
-  const revision = ref.object.sha;
-  if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error('Invalid kit revision.');
+  // Resolve the public ref through Git to avoid the anonymous REST API quota.
+  const { stdout } = await runGit('git', [
+    '-c', 'credential.helper=', 'ls-remote', '--exit-code', '--refs', kitRepository + '.git', kitBranch,
+  ], { timeout: 25000, maxBuffer: 8192, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+  const [revision, ref] = stdout.trim().split('\t');
+  if (!/^[a-f0-9]{40}$/.test(revision) || ref !== kitBranch) throw new Error('Invalid kit revision.');
   const base = `https://raw.githubusercontent.com/Somamill/dot-brand-kit/${revision}/`;
   const manifest = JSON.parse(await get(`${base}agent-policy/manifest.json`));
   if (manifest.schemaVersion !== 1 || Object.keys(manifest.files).sort().join() !== names.sort().join()) throw new Error('Unexpected kit manifest.');
@@ -26,7 +34,7 @@ export async function syncKit() {
     if (sha256 !== entry.sha256) throw new Error(`Kit hash mismatch: ${name}`);
     return { name, sha256 };
   }));
-  const result = { revision, policyVersion: manifest.policyVersion, checkedOn: new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Tokyo' }).format(new Date()), sourceUrl: `https://github.com/Somamill/dot-brand-kit/tree/${revision}`, files };
+  const result = { revision, policyVersion: manifest.policyVersion, checkedOn: new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Tokyo' }).format(new Date()), sourceUrl: `${kitRepository}/tree/${revision}`, files };
   await atomicWrite(new URL('data/kit.json', root), `${JSON.stringify(result, null, 2)}\n`);
   return result;
 }
